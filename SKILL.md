@@ -58,6 +58,21 @@ For a project that uses coding agents, use its existing tracked instruction entr
 
 Use `AGENTS.md` for clients that discover it (such as Codex and OpenCode). For Claude Code, respect the installed version and existing configuration; if `CLAUDE.md` is used, it can import the shared root instructions with `@AGENTS.md` when supported. For other clients, use their documented instruction file. Do not copy the full rule set into multiple files or create adapters for unused tools.
 
+When a project uses multiple instruction files, keep one shared routing table and add only the client-specific pointer. For example:
+
+```markdown
+## Project navigation for agents
+
+| Need | Read this | Use this skill |
+| --- | --- | --- |
+| Repository layout | [Project map](PROJECT.md#structure) | [`codebase-blueprint/SKILL.md`](https://github.com/happycloudwtf/codebase-blueprint/blob/main/SKILL.md) |
+| Feature status and next action | [Export task record](docs/features/export.md#status-and-next-action) | [`feature-blueprint/SKILL.md`](https://github.com/happycloudwtf/feature-blueprint/blob/main/SKILL.md) |
+| Public API behavior | `docs/api/exports.md` | [`api-contract-blueprint/SKILL.md`](https://github.com/happycloudwtf/api-contract-blueprint/blob/main/SKILL.md) |
+| Security rules | `docs/security/authorization.md` | [`security-blueprint/SKILL.md`](https://github.com/happycloudwtf/security-blueprint/blob/main/SKILL.md) |
+```
+
+The project document paths above are illustrative. Replace them with real, resolvable links. In a real repository, `CLAUDE.md` may contain `@AGENTS.md` rather than a duplicated table. OpenCode already discovers `AGENTS.md`; use its documented `instructions` setting only for additional files not already discovered. Verify client-specific discovery before relying on it.
+
 Persist confirmed decisions and rationale in the existing authoritative documents (e.g. architecture map, ADR, contract, runbook). At meaningful checkpoints and before a planned handoff or compaction, update the existing task record with scope, constraints, completed work, exact evidence paths or check results, unresolved questions, and the next step. Keep transient notes out of the instruction file. Do not store secrets, private chat transcripts, or speculative facts as decisions. For a small completed change, the updated docs and diff may suffice.
 
 At session start or after compaction, re-read the applicable instructions, the current task record, and the linked sources relevant to the next step. Check them against the current diff and implementation before acting. Resolve missing or stale links; never assume a chat summary is the source of truth.
@@ -91,6 +106,7 @@ For a new document, provide the chosen mode, reader/job, location, links from ex
 
 Adapt these to the change:
 
+- **Resume without chat:** stop after a partially verified slice. From the agent instruction entry point and the task record alone, locate the exact skill, current contract, decision rationale, unrun check, and next action. Verify the docs for the completed slice are already current.
 - **Fresh-reader path:** start at the README or docs index in a clean checkout and follow the stated task; note every missing prerequisite, ambiguity, dead link, and unexpected result.
 - **Copy/paste example:** run each changed command with the documented versions and sample inputs; compare actual output and failure behavior with the text.
 - **Change trace:** change a public option, route, name, or behavior; search for old references and verify the relevant guide, reference, changelog, and ADR are either updated or intentionally unchanged.
