@@ -1,6 +1,6 @@
 ---
 name: documentation-blueprint
-description: Universal living-documentation skill. Use when creating, restructuring, reviewing, or updating README files, guides, API docs, architecture docs, runbooks, examples, changelogs, ADRs, project maps, or other technical documentation; after a code or behavior change; when docs are stale or hard to find; or when deciding what belongs in documentation. Start from reader intent and evidence, choose a proportionate document type, preserve traceability to the system, and validate examples, links, and operational claims without forcing a rigid template.
+description: Universal living-documentation skill. Use when creating, restructuring, reviewing, or updating README files, guides, API docs, architecture docs, runbooks, examples, changelogs, ADRs, project maps, or other technical documentation; while implementing a code or behavior change, setting up agent instructions, or resuming after context compaction; when docs are stale or hard to find; or when deciding what belongs in documentation. Start from reader intent and evidence, choose a proportionate document type, preserve traceability to the system, and validate examples, links, and operational claims without forcing a rigid template.
 ---
 
 # Documentation Blueprint
@@ -50,9 +50,19 @@ For code and APIs, explain the contract at the boundary: inputs, outputs, errors
 
 Prefer concrete language, active voice, stable headings, meaningful link text, and examples that reflect real commands and data. Mark version, audience, ownership, status, and last verification when staleness would be costly. Use a single source of truth; link rather than duplicate. Separate generated content from curated explanation and make generation reproducible.
 
-Adapt the [Context Engineering Kit Docs workflow](https://github.com/NeoLabHQ/context-engineering-kit/tree/master/plugins/docs): audit existing material, prioritize gaps that block a real task, update the smallest useful set, then verify. When behavior changes, update the nearest relevant docs in the same change when possible. Search for old names, commands, screenshots, URLs, and claims. Remove or correct contradictions instead of adding another page. Avoid dates and version claims that cannot be maintained.
+Adapt the [Context Engineering Kit Docs workflow](https://github.com/NeoLabHQ/context-engineering-kit/tree/master/plugins/docs): audit existing material, prioritize gaps that block a real task, update the smallest useful set, then verify. During planning, identify affected documentation. Update the nearest authoritative docs as decisions are confirmed and each implementation slice changes behavior, contracts, commands, or operations. Include those updates in the same change and check them before calling the slice done; if blocked, record the exact missing update and why. Do not edit docs for changes that invalidate no claims. Search for old names, commands, screenshots, URLs, and claims. Remove or correct contradictions instead of adding another page. Avoid dates and version claims that cannot be maintained.
 
-### 5. Validate observable usefulness
+### 5. Make context recoverable
+
+For a project that uses coding agents, use its existing tracked instruction entry points. Add a short routing section with **when to consult → exact skill name and link to `SKILL.md` → exact project document path or section**. Prefer checkout-relative links for tracked files and links to a reviewed revision for external skills when reproducibility matters. Link only relevant skills and documents; links are navigation, not installation or automatic loading. Preserve existing instructions and do not install anything as a side effect.
+
+Use `AGENTS.md` for clients that discover it (such as Codex and OpenCode). For Claude Code, respect the installed version and existing configuration; if `CLAUDE.md` is used, it can import the shared root instructions with `@AGENTS.md` when supported. For other clients, use their documented instruction file. Do not copy the full rule set into multiple files or create adapters for unused tools.
+
+Persist confirmed decisions and rationale in the existing authoritative documents (e.g. architecture map, ADR, contract, runbook). At meaningful checkpoints and before a planned handoff or compaction, update the existing task record with scope, constraints, completed work, exact evidence paths or check results, unresolved questions, and the next step. Keep transient notes out of the instruction file. Do not store secrets, private chat transcripts, or speculative facts as decisions. For a small completed change, the updated docs and diff may suffice.
+
+At session start or after compaction, re-read the applicable instructions, the current task record, and the linked sources relevant to the next step. Check them against the current diff and implementation before acting. Resolve missing or stale links; never assume a chat summary is the source of truth.
+
+### 6. Validate observable usefulness
 
 Validation has two parts:
 
