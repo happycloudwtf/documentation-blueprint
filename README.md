@@ -14,7 +14,7 @@ npx skills add happycloudwtf/documentation-blueprint
 
 Copy `SKILL.md` into the skills directory supported by your agent, such as `.claude/skills/documentation-blueprint/`, `.agents/skills/documentation-blueprint/`, or `.github/skills/documentation-blueprint/`.
 
-Browse the full collection in the [Blueprint catalog](https://github.com/happycloudwtf/codebase-blueprint/blob/main/BLUEPRINTS.md). Nearby skills include [Codebase Blueprint](https://github.com/happycloudwtf/codebase-blueprint), [Feature Blueprint](https://github.com/happycloudwtf/feature-blueprint), [UI Consistency Blueprint](https://github.com/happycloudwtf/ui-consistency-blueprint), [API Contract Blueprint](https://github.com/happycloudwtf/api-contract-blueprint), and [Observability Blueprint](https://github.com/happycloudwtf/observability-blueprint).
+Browse the full collection in the [Blueprint catalog](https://github.com/happycloudwtf/codebase-blueprint/blob/main/BLUEPRINTS.md). Nearby skills include [Codebase Blueprint](https://github.com/happycloudwtf/codebase-blueprint), [Feature Blueprint](https://github.com/happycloudwtf/feature-blueprint), [UI Consistency Blueprint](https://github.com/happycloudwtf/ui-consistency-blueprint), and [API Contract Blueprint](https://github.com/happycloudwtf/api-contract-blueprint).
 
 ## Activation example
 

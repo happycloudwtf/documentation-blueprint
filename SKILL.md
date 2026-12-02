@@ -9,7 +9,7 @@ Make documentation useful at the moment a reader needs it. Documentation is a ma
 
 ## Scope and boundaries
 
-Use this blueprint for project documentation, user and developer guides, API/reference material, architecture descriptions, ADRs, runbooks, examples, onboarding, changelogs, and documentation information architecture. It complements [Codebase Blueprint](https://github.com/happycloudwtf/codebase-blueprint) for repository placement, [Feature Blueprint](https://github.com/happycloudwtf/feature-blueprint) for behavior, [UI Consistency Blueprint](https://github.com/happycloudwtf/ui-consistency-blueprint) for UI guidance, and [Observability Blueprint](https://github.com/happycloudwtf/observability-blueprint) for operational evidence.
+Use this blueprint for project documentation, user and developer guides, API/reference material, architecture descriptions, ADRs, runbooks, examples, onboarding, changelogs, and documentation information architecture. It complements [Codebase Blueprint](https://github.com/happycloudwtf/codebase-blueprint) for repository placement, [Feature Blueprint](https://github.com/happycloudwtf/feature-blueprint) for behavior, [UI Consistency Blueprint](https://github.com/happycloudwtf/ui-consistency-blueprint) for UI guidance, and [API Contract Blueprint](https://github.com/happycloudwtf/api-contract-blueprint) for caller-visible guarantees.
 
 Do not turn every implementation detail into prose. Do not use generated API output as a substitute for task guidance, or an ADR as a changelog. Do not claim a command works until it has been run in a representative environment. Do not impose every architecture section on a small project.
 
