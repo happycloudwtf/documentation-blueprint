@@ -1,6 +1,8 @@
 # Documentation Blueprint
 
-An agent-agnostic skill for useful, discoverable, accurate living documentation. It helps choose the right document form, explain systems at a proportionate level, record decisions, keep docs synchronized with code, and validate both examples and reader success.
+An agent-agnostic skill for useful, discoverable, accurate living documentation. It keeps project documentation in a dedicated directory such as `docs/` or `.docs/`, connects it through meaningful navigation, and helps teams maintain authoritative content alongside code.
+
+The root README remains a concise entry point. Files required at specific locations by hosting platforms, tools, or project policy stay there. For existing projects, inventory links and consumers before moving documents, preserve private context, and update navigation and redirects as needed.
 
 ## Install
 
@@ -30,7 +32,7 @@ Browse the full collection in the [Blueprint catalog](https://github.com/happycl
 
 ## Manual smoke check
 
-Start from the README in a clean checkout, follow one changed task end to end, run every changed command/example, check links and anchors, then search for old names or claims. Record the environment and observed result.
+In a disposable project, move eligible root-level guides into `docs/` while keeping the root README and tool-required files in place; verify that the README leads through the index to every maintained page and that related pages link meaningfully. Check old and new paths, relative links and anchors, and repeat with an existing `.docs/` directory. Follow one changed task end to end and run every changed command/example. Record the environment and observed result.
 
 ## License
 

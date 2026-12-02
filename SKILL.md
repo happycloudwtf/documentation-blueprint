@@ -38,6 +38,16 @@ Use the four Diátaxis modes as a navigation aid, not a rigid taxonomy ([Diátax
 
 A document may link to another mode, but do not mix goals so heavily that a reader cannot tell what to do. Put short orientation and next steps near the top. Use headings, examples, tables, diagrams, and warnings only when they improve retrieval or understanding.
 
+### Organize documentation as a connected system
+
+Keep project documentation in a dedicated documentation directory rather than scattering guides, architecture notes, ADRs, runbooks, and references at the repository root. Reuse an existing documentation directory; otherwise default to `docs/`, or use `.docs/` when the project chooses a hidden directory. Group documents by subject and reader task without imposing a fixed hierarchy or creating empty folders. For a monorepo, use an appropriate shared or package-local documentation directory and connect it to the relevant index.
+
+Keep required or conventional discovery files such as the root `README.md`, `LICENSE`, `CONTRIBUTING.md`, `CHANGELOG.md`, agent instruction files, and tool-mandated files where the host or tool expects them. Make the root README a concise entry point that links to the documentation index, not a duplicate of the full documentation. A documented project convention or an explicit user instruction can require other locations; do not break tool discovery to enforce a folder rule. Treat private notes and local agent context according to their audience and existing privacy policy; do not publish them merely to connect documentation.
+
+Maintain a documentation index or equivalent existing navigation that links to each maintained document, directly or through a relevant section index. Link related documents where a reader needs the relationship: guides to their reference and prerequisites, architecture to relevant decisions, operations to runbooks, and task records to their evidence. Use descriptive link text and avoid a meaningless all-to-all mesh. Every maintained document should be reachable from an appropriate entry point and provide a sensible route to its parent/index and relevant next steps. Keep one authoritative home per fact and link to it instead of copying it.
+
+When reorganizing an existing project, first inventory inbound links, anchors, generated navigation, deployment paths, tool-specific locations, and external consumers. Move only within the authorized scope; preserve required discovery locations, update inbound and relative links and indexes, and use redirects or compatibility stubs where supported and needed. Check for broken links, orphan pages, stale references, and navigation cycles that prevent a reader finding the intended task. Do not silently break published URLs or discard user content.
+
 ### 3. Document systems at useful levels
 
 For architecture, start with context and scope, then describe only the containers, components, dependencies, interfaces, data flows, constraints, and deployment concerns needed by the audience. The [C4 model](https://c4model.com/diagrams) says the system context and container views are sufficient for many teams; do not draw all four levels by default. Use [arc42](https://docs.arc42.org/home/) as a checklist of possible concerns, not a form to fill.
@@ -65,7 +75,7 @@ When a project uses multiple instruction files, keep one shared routing table an
 
 | Need | Read this | Use this skill |
 | --- | --- | --- |
-| Repository layout | [Project map](PROJECT.md#structure) | [`codebase-blueprint/SKILL.md`](https://github.com/happycloudwtf/codebase-blueprint/blob/main/SKILL.md) |
+| Repository layout | [Project map](docs/project.md#structure) | [`codebase-blueprint/SKILL.md`](https://github.com/happycloudwtf/codebase-blueprint/blob/main/SKILL.md) |
 | Feature status and next action | [Export task record](docs/features/export.md#status-and-next-action) | [`feature-blueprint/SKILL.md`](https://github.com/happycloudwtf/feature-blueprint/blob/main/SKILL.md) |
 | Public API behavior | `docs/api/exports.md` | [`api-contract-blueprint/SKILL.md`](https://github.com/happycloudwtf/api-contract-blueprint/blob/main/SKILL.md) |
 | Security rules | `docs/security/authorization.md` | [`security-blueprint/SKILL.md`](https://github.com/happycloudwtf/security-blueprint/blob/main/SKILL.md) |
@@ -108,6 +118,7 @@ Adapt these to the change:
 
 - **Resume without chat:** stop after a partially verified slice. From the agent instruction entry point and the task record alone, locate the exact skill, current contract, decision rationale, unrun check, and next action. Verify the docs for the completed slice are already current.
 - **Fresh-reader path:** start at the README or docs index in a clean checkout and follow the stated task; note every missing prerequisite, ambiguity, dead link, and unexpected result.
+- **Documentation layout and navigation:** in a disposable project with root-level guides and a required root README, consolidate eligible guides into `docs/`; keep required entry points in place. Follow links from README through the index to every maintained document and between related tasks, and check relative links, anchors, and old inbound references. Repeat with an established `.docs/` directory and confirm it is reused rather than creating a parallel tree.
 - **Copy/paste example:** run each changed command with the documented versions and sample inputs; compare actual output and failure behavior with the text.
 - **Change trace:** change a public option, route, name, or behavior; search for old references and verify the relevant guide, reference, changelog, and ADR are either updated or intentionally unchanged.
 - **Architecture orientation:** ask a new contributor to explain system context, major containers, key dependencies, and one important decision using only the docs; fill only the gaps that block understanding.
