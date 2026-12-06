@@ -1,6 +1,6 @@
 ---
 name: documentation-blueprint
-description: Universal living-documentation skill. Use when creating, restructuring, reviewing, or updating README files, guides, API docs, architecture docs, runbooks, examples, changelogs, ADRs, project maps, or other technical documentation; while implementing a code or behavior change, setting up agent instructions, or resuming after context compaction; when docs are stale or hard to find; or when deciding what belongs in documentation. Start from reader intent and evidence, choose a proportionate document type, preserve traceability to the system, and validate examples, links, and operational claims without forcing a rigid template.
+description: Create, restructure, review, and maintain technical documentation and its navigation. Use for README files, guides, API and architecture docs, runbooks, examples, changelogs, ADRs, project maps, agent navigation, or stale and hard-to-find documentation. During implementation, update affected authoritative claims proportionately; an ordinary code change with no documentation impact does not need a documentation project. Verify links, examples, and claims against evidence.
 ---
 
 # Documentation Blueprint
